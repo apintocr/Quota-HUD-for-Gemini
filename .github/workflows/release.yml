@@ -3,7 +3,8 @@ name: Build & Release Extension Package
 on:
   push:
     tags:
-      - 'v*'
+      - 'release-*'
+      - 'beta-*'
   workflow_dispatch:
 
 permissions:
@@ -35,14 +36,29 @@ jobs:
         id: pkg
         run: |
           VERSION=$(node -p "require('./manifest.json').version")
-          TAG="${GITHUB_REF_NAME}"
-          if [[ "$TAG" != v* ]]; then
-            TAG="v${VERSION}"
+          REF="${GITHUB_REF_NAME}"
+          if [[ "$REF" == beta-* ]]; then
+            CHANNEL="beta"
+            IS_PRERELEASE="true"
+            ZIP_NAME="quota-hud-for-gemini-v${VERSION}-beta.zip"
+            REL_NAME="Quota HUD for Gemini v${VERSION} (Beta)"
+          elif [[ "$REF" == release-* ]]; then
+            CHANNEL="release"
+            IS_PRERELEASE="false"
+            ZIP_NAME="quota-hud-for-gemini-v${VERSION}.zip"
+            REL_NAME="Quota HUD for Gemini v${VERSION}"
+          else
+            CHANNEL="manual"
+            IS_PRERELEASE="false"
+            ZIP_NAME="quota-hud-for-gemini-v${VERSION}.zip"
+            REL_NAME="Quota HUD for Gemini v${VERSION}"
           fi
-          ZIP_NAME="quota-hud-for-gemini-${TAG}.zip"
           zip -r "$ZIP_NAME" manifest.json icons src
+          echo "channel=$CHANNEL" >> "$GITHUB_OUTPUT"
+          echo "is_prerelease=$IS_PRERELEASE" >> "$GITHUB_OUTPUT"
           echo "zip_name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
-          echo "tag_name=$TAG" >> "$GITHUB_OUTPUT"
+          echo "rel_name=$REL_NAME" >> "$GITHUB_OUTPUT"
+          echo "tag_name=$REF" >> "$GITHUB_OUTPUT"
           unzip -l "$ZIP_NAME"
 
       - name: Upload workflow artifact
@@ -51,10 +67,29 @@ jobs:
           name: ${{ steps.pkg.outputs.zip_name }}
           path: ${{ steps.pkg.outputs.zip_name }}
 
-      - name: Create GitHub Release
+      - name: Create GitHub Beta Pre-release
+        if: startsWith(github.ref, 'refs/tags/beta-')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.pkg.outputs.tag_name }}
-          name: "Quota HUD for Gemini ${{ steps.pkg.outputs.tag_name }}"
+          name: ${{ steps.pkg.outputs.rel_name }}
+          prerelease: true
+          files: ${{ steps.pkg.outputs.zip_name }}
+          body: |
+            > **Beta Pre-release** — Not yet published on the Chrome Web Store, available here for early testing and manual installation.
+
+            ### How to Install
+            1. Download `${{ steps.pkg.outputs.zip_name }}` below and unzip it.
+            2. Open `chrome://extensions` in Google Chrome and enable **Developer mode**.
+            3. Click **Load unpacked** and select the extracted folder.
+          generate_release_notes: true
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/release-')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag_name }}
+          name: ${{ steps.pkg.outputs.rel_name }}
+          prerelease: false
           files: ${{ steps.pkg.outputs.zip_name }}
           generate_release_notes: true

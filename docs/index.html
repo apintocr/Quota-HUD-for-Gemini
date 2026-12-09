@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quota HUD for Gemini — Minimal, Local-First Chrome Extension</title>
+  <meta name="description" content="Glanceable 5-hour and weekly usage quota arcs integrated directly onto the Gemini web prompt bar. Minimal RAM & CPU, 100% local & private." />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a class="brand" href="#top">
+        <img src="assets/icon128.png" alt="Quota HUD for Gemini logo" width="28" height="28" />
+        <span>Quota HUD for Gemini</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#manual-install">Install</a>
+        <a class="nav-gh" href="https://github.com/apintocr/quota-hud-for-gemini" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span>v1.0.0 &middot; Chrome Web Store Review In Progress</span>
+      </div>
+
+      <h1>Glanceable Gemini quota arcs.<br /><span class="gradient-text">Zero visual clutter.</span></h1>
+
+      <p class="hero-sub">
+        Two symmetrical curved progress arcs layered directly onto your <code>gemini.google.com</code> prompt bar for your 5-hour and weekly limits. Built with minimal RAM &amp; CPU usage and 100% local-first privacy.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#chrome-web-store">
+          Install on Chrome Web Store
+          <span class="btn-tag">v1.0.0 Under Review</span>
+        </a>
+        <a class="btn btn-secondary" href="#manual-install">
+          Install Without Chrome Web Store
+        </a>
+      </div>
+
+      <div class="hero-media">
+        <img src="assets/marquee-promo-1400x560.png" alt="Quota HUD for Gemini in-page overlay showcase" />
+      </div>
+    </section>
+
+    <section id="chrome-web-store" class="container section">
+      <div class="callout">
+        <div class="callout-badge">Chrome Web Store Status</div>
+        <h2>v1.0.0 is currently under review</h2>
+        <p>
+          <strong>Quota HUD for Gemini v1.0.0</strong> has been submitted to the Chrome Web Store and is awaiting review. While Google completes the review, you can install the exact same signed-off build (or the <code>beta-1.0.0</code> pre-release) right now via <a href="#manual-install">manual installation below</a>.
+        </p>
+        <div class="callout-actions">
+          <a class="btn btn-secondary" href="https://github.com/apintocr/quota-hud-for-gemini#chrome-web-store-status" target="_blank" rel="noopener">View Status on GitHub README</a>
+          <a class="btn btn-ghost" href="https://github.com/apintocr/quota-hud-for-gemini/releases" target="_blank" rel="noopener">Download Release / Beta ZIP</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container section">
+      <div class="section-head">
+        <h2>Designed to stay out of your way</h2>
+        <p>Built because existing trackers felt clunky or cluttered Gemini's clean UI—and not all were fully local.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-accent cyan"></div>
+          <h3>5-Hour &amp; Weekly Arcs</h3>
+          <p>Left arc tracks your 5-hour rolling window; right arc tracks your weekly limit right on the prompt pill edges.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent blue"></div>
+          <h3>Smooth C &rarr; L Morphing</h3>
+          <p>Traces exact semicircles on single-line prompts and unrolls into smooth bottom-anchored brackets as your prompt grows.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent amber"></div>
+          <h3>Unified Hover Tooltip</h3>
+          <p>Hover or focus either arc to see both quota windows and exact reset countdowns without leaving your chat.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent violet"></div>
+          <h3>4 Themes + High Contrast</h3>
+          <p>Auto-syncs with Gemini Light/Dark mode, plus Classic, Forest, Coral, Mono, and High Contrast accessibility options.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent emerald"></div>
+          <h3>Minimal RAM &amp; CPU</h3>
+          <p>No background service worker, no polling timers, and no external fonts or CDNs. Refreshes strictly on demand.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent rose"></div>
+          <h3>100% Local &amp; Open Source</h3>
+          <p>Zero telemetry, zero external servers, Trusted Types compliant, and licensed under GNU GPL-3.0.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screenshots" class="container section">
+      <div class="section-head">
+        <h2>See it in action</h2>
+        <p>Native-feeling overlays in single-line, multi-line, and popup settings views.</p>
+      </div>
+
+      <div class="shots-grid">
+        <figure class="shot">
+          <img src="assets/screenshot-1-tooltip.png" alt="Single-line arcs and unified hover tooltip" loading="lazy" />
+          <figcaption>Single-line curved arcs &amp; unified hover tooltip</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshot-2-multiline.png" alt="Multi-line smooth L-brackets and bottom-anchored labels" loading="lazy" />
+          <figcaption>Multi-line smooth C &rarr; L morphing with pinned labels</figcaption>
+        </figure>
+        <figure class="shot shot-wide">
+          <img src="assets/screenshot-3-popup.png" alt="3-tab extension popup with Theme selector and Changelog" loading="lazy" />
+          <figcaption>3-tab popup (General, Theme, Advanced) with live preview &amp; built-in changelog</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="manual-install" class="container section">
+      <div class="section-head">
+        <h2>Install Without Chrome Web Store</h2>
+        <p>Takes under 30 seconds using Chrome's built-in <strong>Load unpacked</strong> option.</p>
+      </div>
+
+      <div class="steps-card">
+        <ol class="steps">
+          <li>
+            <strong>Download the ZIP:</strong> Grab the latest <code>quota-hud-for-gemini-v1.0.0.zip</code> (or <code>beta</code> ZIP) from <a href="https://github.com/apintocr/quota-hud-for-gemini/releases" target="_blank" rel="noopener">GitHub Releases</a>.
+          </li>
+          <li>
+            <strong>Extract the archive:</strong> Unzip it to a permanent folder on your computer.
+          </li>
+          <li>
+            <strong>Open Extensions:</strong> Navigate to <code>chrome://extensions</code> in Google Chrome.
+          </li>
+          <li>
+            <strong>Enable Developer mode:</strong> Turn on the <strong>Developer mode</strong> toggle in the top-right corner.
+          </li>
+          <li>
+            <strong>Load unpacked:</strong> Click <strong>Load unpacked</strong>, select the extracted folder (containing <code>manifest.json</code>), and open <a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a>.
+          </li>
+        </ol>
+
+        <div class="steps-cta">
+          <a class="btn btn-primary" href="https://github.com/apintocr/quota-hud-for-gemini/releases" target="_blank" rel="noopener">Download Latest Release / Beta ZIP</a>
+          <a class="btn btn-secondary" href="https://github.com/apintocr/quota-hud-for-gemini/issues" target="_blank" rel="noopener">Report Issue / Suggest Feature</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>
+      Proudly designed by <strong>António Pinto</strong>, prototyped on <strong>Google Stitch</strong>, and coded with <strong>Antigravity</strong>.
+    </p>
+    <p class="footer-links">
+      <a href="https://github.com/apintocr/quota-hud-for-gemini" target="_blank" rel="noopener">GitHub Repo</a>
+      &middot;
+      <a href="https://github.com/apintocr/quota-hud-for-gemini/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Policy</a>
+      &middot;
+      <a href="https://github.com/apintocr/quota-hud-for-gemini/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 License</a>
+      &middot;
+      <a href="https://github.com/apintocr/quota-hud-for-gemini/issues" target="_blank" rel="noopener">Issues</a>
+    </p>
+    <p class="disclaimer">
+      Independent, unofficial Chrome extension. Not affiliated with, endorsed by, or sponsored by Google LLC. "Gemini" is a trademark of Google LLC.
+    </p>
+  </footer>
+</body>
+</html>
