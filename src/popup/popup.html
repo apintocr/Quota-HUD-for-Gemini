@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-gq-theme="classic" data-gq-mode="dark" data-gq-hc="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quota HUD for Gemini</title>
+  <link rel="stylesheet" href="../shared/themes.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="gq-popup">
+    <!-- Header -->
+    <header class="gq-header">
+      <div class="gq-header-brand">
+        <img class="gq-brand-icon" src="../../icons/icon32.png" width="22" height="22" alt="" aria-hidden="true">
+        <div class="gq-brand-text">
+          <h1 class="gq-title">Quota HUD for Gemini</h1>
+          <p id="header-account-label" class="gq-subtitle">Open gemini.google.com to link</p>
+        </div>
+      </div>
+
+      <div class="gq-header-actions">
+        <button id="refresh-btn" type="button" class="gq-icon-btn" title="Refresh usage limits" aria-label="Refresh usage limits">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
+        <button id="mode-quick-toggle" type="button" class="gq-icon-btn" title="Toggle light or dark mode" aria-label="Toggle light or dark mode">
+          <svg id="mode-icon-sun" class="gq-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="mode-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Quota Status Strip -->
+    <section class="gq-status-strip" aria-label="Live quota summary">
+      <div class="gq-stat-card">
+        <div class="gq-stat-top">
+          <span class="gq-stat-label-wrap">
+            <span class="gq-dot gq-dot--left"></span>
+            <span class="gq-stat-label">5-hour</span>
+          </span>
+          <span id="strip-five-pct" class="gq-stat-pct">--%</span>
+        </div>
+        <span id="strip-five-reset" class="gq-stat-reset">Waiting for sync</span>
+      </div>
+
+      <div class="gq-stat-card">
+        <div class="gq-stat-top">
+          <span class="gq-stat-label-wrap">
+            <span class="gq-dot gq-dot--right"></span>
+            <span class="gq-stat-label">Weekly</span>
+          </span>
+          <span id="strip-week-pct" class="gq-stat-pct">--%</span>
+        </div>
+        <span id="strip-week-reset" class="gq-stat-reset">Waiting for sync</span>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="gq-tabs" role="tablist" aria-label="Settings tabs">
+      <button type="button" role="tab" aria-selected="true" aria-controls="panel-general" data-tab="general" class="gq-tab is-active">General</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-theme" data-tab="theme" class="gq-tab">Theme</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="panel-advanced" data-tab="advanced" class="gq-tab">Advanced</button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <main class="gq-main">
+      <!-- GENERAL TAB -->
+      <section id="panel-general" role="tabpanel" class="gq-panel">
+        <div class="gq-section">
+          <h2 class="gq-section-title">Visible UI info</h2>
+
+          <label class="gq-toggle-row">
+            <span>Curved usage bars</span>
+            <input id="opt-show-bars" type="checkbox" class="gq-checkbox">
+          </label>
+
+          <label class="gq-toggle-row">
+            <span>Outside percentage labels</span>
+            <input id="opt-show-labels" type="checkbox" class="gq-checkbox">
+          </label>
+
+          <label class="gq-toggle-row">
+            <span>Show reset times on UI</span>
+            <input id="opt-show-reset" type="checkbox" class="gq-checkbox">
+          </label>
+
+          <label class="gq-toggle-row">
+            <span>Show active account badge</span>
+            <input id="opt-show-badge" type="checkbox" class="gq-checkbox">
+          </label>
+        </div>
+
+        <div class="gq-divider"></div>
+
+        <div class="gq-row-between">
+          <span>Label text size</span>
+          <div class="gq-seg" role="group" aria-label="Label text size">
+            <button type="button" data-size="10px" class="gq-seg-btn is-mono">10px</button>
+            <button type="button" data-size="12px" class="gq-seg-btn is-mono">12px</button>
+            <button type="button" data-size="14px" class="gq-seg-btn is-mono">14px</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- THEME TAB -->
+      <section id="panel-theme" role="tabpanel" class="gq-panel gq-hidden">
+        <div class="gq-row-between">
+          <span>Appearance</span>
+          <div class="gq-seg" role="group" aria-label="Appearance mode">
+            <button type="button" data-appearance="auto" class="gq-seg-btn">Auto</button>
+            <button type="button" data-appearance="light" class="gq-seg-btn">Light</button>
+            <button type="button" data-appearance="dark" class="gq-seg-btn">Dark</button>
+          </div>
+        </div>
+
+        <div class="gq-section">
+          <h2 class="gq-section-title">Color theme (auto-adapted)</h2>
+          <div class="gq-theme-grid">
+            <button type="button" data-theme-choice="classic" class="gq-theme-card">
+              <span>Classic</span>
+              <span class="gq-theme-swatches">
+                <span class="gq-swatch" style="background-color: #4285F4;"></span>
+                <span class="gq-swatch" style="background-color: #F59E0B;"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-choice="emerald-violet" class="gq-theme-card">
+              <span>Forest</span>
+              <span class="gq-theme-swatches">
+                <span class="gq-swatch" style="background-color: #34D399;"></span>
+                <span class="gq-swatch" style="background-color: #A78BFA;"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-choice="cyan-rose" class="gq-theme-card">
+              <span>Coral</span>
+              <span class="gq-theme-swatches">
+                <span class="gq-swatch" style="background-color: #22D3EE;"></span>
+                <span class="gq-swatch" style="background-color: #FB7185;"></span>
+              </span>
+            </button>
+            <button type="button" data-theme-choice="monochrome" class="gq-theme-card">
+              <span>Mono</span>
+              <span class="gq-theme-swatches">
+                <span class="gq-swatch" style="background-color: #E5E7EB;"></span>
+                <span class="gq-swatch" style="background-color: #9CA3AF;"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gq-divider"></div>
+
+        <label class="gq-toggle-row">
+          <span class="gq-stack-label">
+            <span>High contrast mode</span>
+            <span class="gq-hint">Boost bar &amp; label contrast</span>
+          </span>
+          <input id="opt-high-contrast" type="checkbox" class="gq-checkbox">
+        </label>
+
+        <!-- Mini Bar Preview -->
+        <div class="gq-preview-box" aria-hidden="true">
+          <span id="preview-left-pct" class="gq-preview-pct">62%</span>
+          <div class="gq-preview-pill">
+            <span>Ask Gemini</span>
+          </div>
+          <span id="preview-right-pct" class="gq-preview-pct">14%</span>
+        </div>
+      </section>
+
+      <!-- ADVANCED TAB -->
+      <section id="panel-advanced" role="tabpanel" class="gq-panel gq-hidden">
+        <div class="gq-field">
+          <label for="account-select" class="gq-section-title">Account used for calculation</label>
+          <select id="account-select" class="gq-select"></select>
+        </div>
+
+        <div class="gq-row-between">
+          <span>Display mode</span>
+          <div class="gq-seg" role="group" aria-label="Display mode">
+            <button type="button" data-display-mode="remaining" class="gq-seg-btn">Remaining</button>
+            <button type="button" data-display-mode="used" class="gq-seg-btn">Used</button>
+          </div>
+        </div>
+
+        <label class="gq-toggle-row">
+          <span>Sync settings across Chrome</span>
+          <input id="opt-sync-settings" type="checkbox" class="gq-checkbox">
+        </label>
+      </section>
+
+      <!-- CHANGELOG PANEL -->
+      <section id="panel-changelog" class="gq-panel gq-hidden" aria-label="Changelog">
+        <div class="gq-changelog-header">
+          <h2 class="gq-section-title">What's new</h2>
+          <button id="changelog-back" type="button" class="gq-back-btn">Back</button>
+        </div>
+        <div id="changelog-list" class="gq-changelog-list"></div>
+        <div id="author-card" class="gq-author-card"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gq-footer">
+      <button id="changelog-toggle" type="button" class="gq-version-btn">v1.0.0 · Changelog</button>
+      <span class="gq-footer-credit">by António Pinto</span>
+    </footer>
+  </div>
+
+  <script src="../shared/config.js"></script>
+  <script src="../shared/quota-client.js"></script>
+  <script src="../shared/changelog.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

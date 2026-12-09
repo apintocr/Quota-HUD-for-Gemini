@@ -1,0 +1,60 @@
+name: Build & Release Extension Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate manifest & JS syntax
+        run: |
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            if (!m.version || !m.name) throw new Error('Invalid manifest.json');
+            console.log('Manifest OK:', m.name, 'v' + m.version);
+          "
+          find src -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Package Chrome extension ZIP
+        id: pkg
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          TAG="${GITHUB_REF_NAME}"
+          if [[ "$TAG" != v* ]]; then
+            TAG="v${VERSION}"
+          fi
+          ZIP_NAME="quota-hud-for-gemini-${TAG}.zip"
+          zip -r "$ZIP_NAME" manifest.json icons src
+          echo "zip_name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
+          echo "tag_name=$TAG" >> "$GITHUB_OUTPUT"
+          unzip -l "$ZIP_NAME"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pkg.outputs.zip_name }}
+          path: ${{ steps.pkg.outputs.zip_name }}
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag_name }}
+          name: "Quota HUD for Gemini ${{ steps.pkg.outputs.tag_name }}"
+          files: ${{ steps.pkg.outputs.zip_name }}
+          generate_release_notes: true
