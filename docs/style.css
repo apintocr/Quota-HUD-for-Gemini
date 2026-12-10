@@ -239,7 +239,7 @@ h1 {
 
 .demo-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 376px;
+  grid-template-columns: minmax(0, 1fr) 378px;
   gap: 20px;
   padding: 20px;
   align-items: start;
@@ -271,8 +271,8 @@ h1 {
 }
 
 .demo-popup-iframe {
-  width: 360px;
-  height: 556px;
+  width: 362px;
+  height: 462px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: #14171f;

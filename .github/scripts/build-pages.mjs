@@ -311,7 +311,18 @@ function buildInteractiveDemoAssets() {
     fs.copyFileSync(path.join(ROOT, 'src', 'shared', f), path.join(sharedDir, f));
   }
   for (const f of ['overlay.css', 'overlay.js']) {
-    fs.copyFileSync(path.join(ROOT, 'src', 'content', f), path.join(contentDir, f));
+    const srcPath = path.join(ROOT, 'src', 'content', f);
+    const destPath = path.join(contentDir, f);
+    if (f === 'overlay.css') {
+      // Keep outside percentage & reset labels visible inside the compact demo stage iframe
+      const css = fs.readFileSync(srcPath, 'utf8').replace(
+        /@media\s*\(\s*max-width\s*:\s*760px\s*\)/g,
+        '@media (max-width: 300px)'
+      );
+      fs.writeFileSync(destPath, css, 'utf8');
+    } else {
+      fs.copyFileSync(srcPath, destPath);
+    }
   }
   for (const f of ['popup.css', 'popup.js']) {
     fs.copyFileSync(path.join(ROOT, 'src', 'popup', f), path.join(popupDir, f));
@@ -359,7 +370,8 @@ function buildInteractiveDemoAssets() {
     if (!readKey('gq_last_active_slot')) {
       writeKey('gq_last_active_slot', 'u0');
     }
-    if (!readKey('gq_quotas')) {
+    var existingQuotas = readKey('gq_quotas');
+    if (!existingQuotas) {
       writeKey('gq_quotas', {
         u0: {
           fiveHour: { percentUsed: 38, resetsAtMs: now + 134 * 60000, resetText: null },
@@ -376,6 +388,26 @@ function buildInteractiveDemoAssets() {
           fetchedAt: now
         }
       });
+    } else {
+      // Keep simulated reset countdowns fresh for returning visitors
+      var refreshed = false;
+      if (existingQuotas.u0 && existingQuotas.u0.fiveHour && existingQuotas.u0.fiveHour.resetsAtMs <= now + 60000) {
+        existingQuotas.u0.fiveHour.resetsAtMs = now + 134 * 60000;
+        refreshed = true;
+      }
+      if (existingQuotas.u0 && existingQuotas.u0.weekly && existingQuotas.u0.weekly.resetsAtMs <= now + 60000) {
+        existingQuotas.u0.weekly.resetsAtMs = now + 83 * 3600000;
+        refreshed = true;
+      }
+      if (existingQuotas.u1 && existingQuotas.u1.fiveHour && existingQuotas.u1.fiveHour.resetsAtMs <= now + 60000) {
+        existingQuotas.u1.fiveHour.resetsAtMs = now + 245 * 60000;
+        refreshed = true;
+      }
+      if (existingQuotas.u1 && existingQuotas.u1.weekly && existingQuotas.u1.weekly.resetsAtMs <= now + 60000) {
+        existingQuotas.u1.weekly.resetsAtMs = now + 118 * 3600000;
+        refreshed = true;
+      }
+      if (refreshed) writeKey('gq_quotas', existingQuotas);
     }
     if (readKey('gq_settings') === undefined) {
       writeKey('gq_use_sync', false);
@@ -475,6 +507,10 @@ function buildInteractiveDemoAssets() {
       };
       sendHeight();
       setTimeout(sendHeight, 120);
+      popupRoot.addEventListener('click', function () {
+        requestAnimationFrame(sendHeight);
+        setTimeout(sendHeight, 60);
+      });
       if (typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(sendHeight).observe(popupRoot);
       }
@@ -501,7 +537,7 @@ function buildInteractiveDemoAssets() {
 
   let popupHtml = fs.readFileSync(path.join(ROOT, 'src', 'popup', 'popup.html'), 'utf8');
   popupHtml = popupHtml
-    .replace('</head>', '  <style>html,body{overflow:hidden !important;scrollbar-width:none;}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;}</style>\n</head>')
+    .replace('</head>', '  <style>html,body{overflow:hidden !important;scrollbar-width:none;width:100% !important;max-width:360px !important;}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;}</style>\n</head>')
     .replace('<script src="../shared/config.js"></script>', '<script src="../demo-shim.js"></script>\n  <script src="../shared/config.js"></script>')
     .replace(/\.\.\/\.\.\/icons\//g, '../icons/');
   fs.writeFileSync(path.join(popupDir, 'popup.html'), popupHtml, 'utf8');
@@ -606,7 +642,7 @@ function buildInteractiveDemoAssets() {
       word-break: break-word;
     }
     .ql-editor:empty::before {
-      content: "Ask Gemini — type multiple lines or hover either curved edge...";
+      content: "Ask Gemini...";
       opacity: 0.52;
       pointer-events: none;
     }
@@ -614,6 +650,12 @@ function buildInteractiveDemoAssets() {
       font-size: 11px;
       opacity: 0.55;
       text-align: center;
+    }
+    /* Keep outside percentage labels & inline reset timers visible inside the compact demo iframe */
+    @media (max-width: 760px) {
+      .gq-overlay-root .gq-outside-label {
+        display: flex;
+      }
     }
   </style>
 </head>

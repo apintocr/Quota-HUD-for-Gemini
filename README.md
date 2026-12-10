@@ -17,10 +17,10 @@
   <a href="https://chromewebstore.google.com/detail/quota-hud-for-gemini/occnigndainjgdeceeolfginneecllkj?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=install_cta"><img src="https://img.shields.io/badge/Install-Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install on Chrome Web Store" /></a>
 </p>
 <p>
-  <a href="#install-as-userscript-tampermonkey--violentmonkey"><img src="https://img.shields.io/badge/Userscript-Tampermonkey-10B981?style=flat-square&logo=tampermonkey&logoColor=white" alt="Userscript (Tampermonkey)" /></a>
+  <a href="#install-userscript"><img src="https://img.shields.io/badge/Userscript-Tampermonkey-10B981?style=flat-square&logo=tampermonkey&logoColor=white" alt="Userscript (Tampermonkey)" /></a>
 </p>
 <p>
-  <a href="#install-without-chrome-web-store"><img src="https://img.shields.io/badge/%E2%86%93%20Manual%20Install-Load%20Unpacked-334155?style=flat-square" alt="Manual Install" /></a>
+  <a href="#install-manual"><img src="https://img.shields.io/badge/%E2%86%93%20Manual%20Install-Load%20Unpacked-334155?style=flat-square" alt="Manual Install" /></a>
 </p>
 <p>
   <a href="https://github.com/apintocr/Quota-HUD-for-Gemini/releases">See the full Releases &amp; beta versions</a> &middot; <a href="https://apintocr.github.io/Quota-HUD-for-Gemini/">Project Website</a> &middot; <a href="https://apintocr.github.io/Quota-HUD-for-Gemini/guide.html">User Guide</a>
@@ -32,22 +32,25 @@
 
 ## 📑 Table of Contents
 
-- [📥 Install (Chrome Web Store & Manual)](#-install)
-- [✨ Why I Built This](#-why-i-built-this)
-- [🚀 Key Features](#-key-features)
-- [📸 Screenshots](#-screenshots)
-- [🛠️ Feedback, Issues & Updates](#️-feedback-issues--updates)
-- [🏷️ Versioning & Releases](#️-versioning--releases)
-- [⚖️ License & Privacy](#️-license--privacy)
+- [📥 Install (Chrome Web Store, Userscript & Manual)](#install)
+- [✨ Why I Built This](#why-i-built-this)
+- [🚀 Key Features](#key-features)
+- [📸 Screenshots & Feature Highlights](#screenshots)
+- [🛠️ Feedback, Issues & Updates](#feedback-issues-updates)
+- [🏷️ Versioning & Releases](#versioning-releases)
+- [👤 About the Author](#about-the-author)
+- [⚖️ License & Privacy](#license-privacy)
 
 ---
 
+<a id="install"></a>
 ## 📥 Install
 
 ### 🌐 Chrome Web Store (Official Extension)
 
 - **1-Click Install:** **[Install Quota HUD for Gemini on Chrome Web Store](https://chromewebstore.google.com/detail/quota-hud-for-gemini/occnigndainjgdeceeolfginneecllkj?utm_source=github&utm_medium=readme&utm_campaign=install_section)** *(supports automatic updates in Google Chrome, Edge, and Brave)*.
 
+<a id="install-userscript"></a>
 ### 🐒 Install as Userscript (Tampermonkey / Violentmonkey)
 
 *Separate from the Chrome Web Store extension—works on **Chrome, Firefox, Edge, Safari, and Brave**.*
@@ -56,6 +59,7 @@
 2. Click to install in 1 click: **[`quota-hud-for-gemini.user.js`](https://apintocr.github.io/Quota-HUD-for-Gemini/quota-hud-for-gemini.user.js)** (auto-updates from GitHub Pages whenever a new version is released).
 3. Open `https://gemini.google.com/app`. To change themes or toggles, click your Userscript manager icon → **⚙ Quota HUD Settings**.
 
+<a id="install-manual"></a>
 ### 📦 Install Without Chrome Web Store (Manual Extension)
 
 1. Download the latest `quota-hud-for-gemini-v1.0.0.zip` from **[GitHub Releases](https://github.com/apintocr/Quota-HUD-for-Gemini/releases)** — or clone/download this repository.
@@ -66,6 +70,7 @@
 
 ---
 
+<a id="why-i-built-this"></a>
 ## ✨ Why I Built This
 
 I built **Quota HUD for Gemini** because every other tracker I tried either looked clunky or added too much clutter on top of Gemini's clean chat screen—and not all of them kept your data private.
@@ -80,6 +85,7 @@ I wanted something that blends right into `gemini.google.com`, stays out of your
 
 ---
 
+<a id="key-features"></a>
 ## 🚀 Key Features
 
 - **🔵 5-Hour & 🟠 Weekly Bars:** Left bar tracks your 5-hour limit; right bar tracks your weekly limit—no more leaving your chat to check if you're about to run out.
@@ -96,6 +102,7 @@ I wanted something that blends right into `gemini.google.com`, stays out of your
 
 ---
 
+<a id="screenshots"></a>
 ## 📸 Screenshots & Feature Highlights
 
 | Hover Tooltip & Quota Bars | All 3 Settings Tabs (General, Theme & Advanced) |
@@ -112,6 +119,7 @@ I wanted something that blends right into `gemini.google.com`, stays out of your
 
 ---
 
+<a id="feedback-issues-updates"></a>
 ## 🛠️ Feedback, Issues & Updates
 
 I plan to keep improving and updating this extension! If you run into a bug, notice a Gemini UI change, or have a feature suggestion, please open an issue on GitHub:
@@ -120,6 +128,7 @@ I plan to keep improving and updating this extension! If you run into a bug, not
 
 ---
 
+<a id="versioning-releases"></a>
 ## 🏷️ Versioning & Releases
 
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (`MAJOR.MINOR.PATCH`). Current release: **v1.0.0** — see [CHANGELOG.md](CHANGELOG.md).
@@ -135,12 +144,14 @@ To cut a new release or beta:
 
 ---
 
+<a id="about-the-author"></a>
 ## 👤 About the Author
 
 **António Pinto** — *I'm just a passionate guy from Portugal creating projects and developing tools that I find useful for me and others.*
 
 ---
 
+<a id="license-privacy"></a>
 ## ⚖️ License & Privacy
 
 - **License:** Free & open source under the **GNU General Public License v3.0 (GPL-3.0)** — see [LICENSE](LICENSE). Attribution must be preserved, and distributed derivatives must remain open source under GPL-3.0.
