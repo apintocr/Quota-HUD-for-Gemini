@@ -1,0 +1,134 @@
+/*
+ * Gemini Quotas — Shared Design Tokens & Color Themes
+ * Scoped strictly to [data-gq-theme] so zero styles leak onto gemini.google.com.
+ *
+ * Hand-editing guide:
+ * - Edit --gq-bar-left (5-hour arc) and --gq-bar-right (weekly arc) below
+ *   to customize any theme's colors across Dark, Light, and High-Contrast modes.
+ */
+
+[data-gq-theme] {
+  --gq-font-sans: "Google Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --gq-font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  --gq-arc-length: 91.11;
+  --gq-transition-fast: 150ms ease-out;
+  --gq-transition-arc: 450ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Default dark-mode fallback tokens */
+  --gq-bg: #131314;
+  --gq-surface-low: #1C1B1C;
+  --gq-surface: #201F20;
+  --gq-surface-high: #2A2A2B;
+  --gq-on-surface: #E5E2E3;
+  --gq-on-surface-variant: #C2C6D5;
+  --gq-outline-variant: #424753;
+  --gq-primary: #ADC6FF;
+  --gq-bar-left: #4285F4;
+  --gq-bar-right: #F59E0B;
+}
+
+/* Surface tokens: Dark mode */
+[data-gq-theme][data-gq-mode="dark"] {
+  --gq-bg: #131314;
+  --gq-surface-low: #1C1B1C;
+  --gq-surface: #201F20;
+  --gq-surface-high: #2A2A2B;
+  --gq-on-surface: #E5E2E3;
+  --gq-on-surface-variant: #C2C6D5;
+  --gq-outline-variant: #424753;
+  --gq-primary: #ADC6FF;
+}
+
+/* Surface tokens: Light mode */
+[data-gq-theme][data-gq-mode="light"] {
+  --gq-bg: #FCF8F9;
+  --gq-surface-low: #F6F3F4;
+  --gq-surface: #F0EDEE;
+  --gq-surface-high: #EAE7E8;
+  --gq-on-surface: #1C1B1C;
+  --gq-on-surface-variant: #424753;
+  --gq-outline-variant: #C2C6D5;
+  --gq-primary: #0058BD;
+}
+
+/* 1. Classic (5-Hour Blue & Weekly Amber) */
+[data-gq-theme="classic"][data-gq-mode="dark"] {
+  --gq-bar-left: #4285F4;
+  --gq-bar-right: #F59E0B;
+}
+[data-gq-theme="classic"][data-gq-mode="light"] {
+  --gq-bar-left: #3B82F6;
+  --gq-bar-right: #F59E0B;
+}
+[data-gq-theme="classic"][data-gq-mode="dark"][data-gq-hc="true"] {
+  --gq-bar-left: #7CACF8;
+  --gq-bar-right: #FBBF24;
+}
+[data-gq-theme="classic"][data-gq-mode="light"][data-gq-hc="true"] {
+  --gq-bar-left: #0B57D0;
+  --gq-bar-right: #B45309;
+}
+
+/* 2. Forest (Emerald & Violet) */
+[data-gq-theme="emerald-violet"][data-gq-mode="dark"] {
+  --gq-bar-left: #34D399;
+  --gq-bar-right: #A78BFA;
+}
+[data-gq-theme="emerald-violet"][data-gq-mode="light"] {
+  --gq-bar-left: #10B981;
+  --gq-bar-right: #8B5CF6;
+}
+[data-gq-theme="emerald-violet"][data-gq-mode="dark"][data-gq-hc="true"] {
+  --gq-bar-left: #6EE7B7;
+  --gq-bar-right: #C4B5FD;
+}
+[data-gq-theme="emerald-violet"][data-gq-mode="light"][data-gq-hc="true"] {
+  --gq-bar-left: #047857;
+  --gq-bar-right: #6D28D9;
+}
+
+/* 3. Coral (Cyan & Rose) */
+[data-gq-theme="cyan-rose"][data-gq-mode="dark"] {
+  --gq-bar-left: #22D3EE;
+  --gq-bar-right: #FB7185;
+}
+[data-gq-theme="cyan-rose"][data-gq-mode="light"] {
+  --gq-bar-left: #06B6D4;
+  --gq-bar-right: #F43F5E;
+}
+[data-gq-theme="cyan-rose"][data-gq-mode="dark"][data-gq-hc="true"] {
+  --gq-bar-left: #67E8F9;
+  --gq-bar-right: #FDA4AF;
+}
+[data-gq-theme="cyan-rose"][data-gq-mode="light"][data-gq-hc="true"] {
+  --gq-bar-left: #0E7490;
+  --gq-bar-right: #BE123C;
+}
+
+/* 4. Mono (Monochrome) */
+[data-gq-theme="monochrome"][data-gq-mode="dark"] {
+  --gq-bar-left: #D1D5DB;
+  --gq-bar-right: #9CA3AF;
+}
+[data-gq-theme="monochrome"][data-gq-mode="light"] {
+  --gq-bar-left: #6B7280;
+  --gq-bar-right: #9CA3AF;
+}
+[data-gq-theme="monochrome"][data-gq-mode="dark"][data-gq-hc="true"] {
+  --gq-bar-left: #FFFFFF;
+  --gq-bar-right: #D4D4D8;
+}
+[data-gq-theme="monochrome"][data-gq-mode="light"][data-gq-hc="true"] {
+  --gq-bar-left: #111827;
+  --gq-bar-right: #4B5563;
+}
+
+/* High-contrast text/border boost */
+[data-gq-theme][data-gq-hc="true"][data-gq-mode="dark"] {
+  --gq-on-surface-variant: #E5E2E3;
+  --gq-outline-variant: #8C909F;
+}
+[data-gq-theme][data-gq-hc="true"][data-gq-mode="light"] {
+  --gq-on-surface-variant: #1C1B1C;
+  --gq-outline-variant: #727785;
+}

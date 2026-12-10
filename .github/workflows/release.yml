@@ -1,0 +1,109 @@
+name: Build & Release Extension + Userscript
+
+on:
+  push:
+    tags:
+      - 'release-*'
+      - 'beta-*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate manifest & JS syntax
+        run: |
+          node -e "
+            const fs = require('fs');
+            const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
+            if (!m.version || !m.name) throw new Error('Invalid manifest.json');
+            console.log('Manifest OK:', m.name, 'v' + m.version);
+          "
+          find src userscript -name '*.js' -print0 | xargs -0 -n1 node --check
+          node --check .github/scripts/build-userscript.mjs
+          node --check docs/demo.js
+
+      - name: Build Chrome Extension ZIP & Userscript
+        id: pkg
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          REF="${GITHUB_REF_NAME}"
+          if [[ "$REF" == beta-* ]]; then
+            ZIP_NAME="quota-hud-for-gemini-v${VERSION}-beta.zip"
+            REL_NAME="Quota HUD for Gemini v${VERSION} (Beta)"
+          else
+            ZIP_NAME="quota-hud-for-gemini-v${VERSION}.zip"
+            REL_NAME="Quota HUD for Gemini v${VERSION}"
+          fi
+          US_FILE="quota-hud-for-gemini.user.js"
+
+          zip -r "$ZIP_NAME" manifest.json icons src
+          node .github/scripts/build-userscript.mjs "$US_FILE"
+          node --check "$US_FILE"
+
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "zip_name=$ZIP_NAME" >> "$GITHUB_OUTPUT"
+          echo "us_file=$US_FILE" >> "$GITHUB_OUTPUT"
+          echo "rel_name=$REL_NAME" >> "$GITHUB_OUTPUT"
+          echo "tag_name=$REF" >> "$GITHUB_OUTPUT"
+          unzip -l "$ZIP_NAME"
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: quota-hud-v${{ steps.pkg.outputs.version }}-bundle
+          path: |
+            ${{ steps.pkg.outputs.zip_name }}
+            ${{ steps.pkg.outputs.us_file }}
+
+      - name: Create GitHub Beta Pre-release
+        if: startsWith(github.ref, 'refs/tags/beta-')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag_name }}
+          name: ${{ steps.pkg.outputs.rel_name }}
+          prerelease: true
+          files: |
+            ${{ steps.pkg.outputs.zip_name }}
+            ${{ steps.pkg.outputs.us_file }}
+          body: |
+            > **Beta Pre-release (`v${{ steps.pkg.outputs.version }}`)** — Includes both the Chrome Extension `.zip` and the Tampermonkey/Violentmonkey `.user.js` Userscript for early testing.
+
+            ### Included Files
+            - **`${{ steps.pkg.outputs.zip_name }}`** — Chrome Extension (unzip → `chrome://extensions` → Developer mode → **Load unpacked**).
+            - **`${{ steps.pkg.outputs.us_file }}`** — Userscript Edition for Tampermonkey / Violentmonkey (Chrome, Firefox, Edge, Safari, Brave).
+          generate_release_notes: true
+
+      - name: Create GitHub Release (Extension + Userscript)
+        if: startsWith(github.ref, 'refs/tags/release-')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.pkg.outputs.tag_name }}
+          name: ${{ steps.pkg.outputs.rel_name }}
+          prerelease: false
+          files: |
+            ${{ steps.pkg.outputs.zip_name }}
+            ${{ steps.pkg.outputs.us_file }}
+          body: |
+            ### Initial Release (`v${{ steps.pkg.outputs.version }}`) — Chrome Extension & Userscript Edition
+            See your remaining Google Gemini 5-hour and weekly usage limits directly on the typing box—built for minimal RAM/CPU usage and 100% local privacy.
+
+            #### 1. Official Chrome Extension (Recommended)
+            - [**Install on Chrome Web Store**](https://chromewebstore.google.com/detail/quota-hud-for-gemini/occnigndainjgdeceeolfginneecllkj?utm_source=github&utm_medium=release&utm_campaign=v1_0_0) *(1-click install with automatic updates in Chrome, Edge, and Brave)*.
+            - Or download **`${{ steps.pkg.outputs.zip_name }}`** below for manual Load Unpacked installation.
+
+            #### 2. Userscript Edition (Tampermonkey / Violentmonkey — Any Browser)
+            - [**1-Click Install `quota-hud-for-gemini.user.js`**](https://apintocr.github.io/Quota-HUD-for-Gemini/quota-hud-for-gemini.user.js) *(auto-updates from GitHub Pages; works on Chrome, Firefox, Edge, Safari, and Brave)*, or install the attached **`${{ steps.pkg.outputs.us_file }}`** below.
+            - Open settings from your Userscript manager menu: **⚙ Quota HUD Settings**.
+          generate_release_notes: true

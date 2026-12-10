@@ -1,0 +1,203 @@
+/*
+ * Gemini Quotas — Userscript In-Page Settings Modal Styles
+ */
+.gq-us-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483640;
+  background: rgba(8, 10, 15, 0.68);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.gq-us-modal {
+  --m-bg: #131722;
+  --m-surface: #1b2130;
+  --m-border: #2a3245;
+  --m-text: #f1f5f9;
+  --m-muted: #94a3b8;
+  --m-accent: #22d3ee;
+  width: 100%;
+  max-width: 390px;
+  max-height: 86vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--m-bg);
+  color: var(--m-text);
+  border: 1px solid var(--m-border);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.gq-us-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--m-border);
+}
+
+.gq-us-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gq-us-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gq-us-sub {
+  font-size: 11px;
+  color: var(--m-accent);
+}
+
+.gq-us-close {
+  border: 1px solid var(--m-border);
+  background: var(--m-surface);
+  color: var(--m-text);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.gq-us-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--m-surface);
+  border-bottom: 1px solid var(--m-border);
+  font-size: 12px;
+}
+
+.gq-us-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gq-us-stat-label {
+  color: var(--m-muted);
+  font-size: 11px;
+}
+
+.gq-us-stat-val {
+  font-weight: 600;
+}
+
+.gq-us-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 10px 16px 0;
+}
+
+.gq-us-tab {
+  border: 1px solid var(--m-border);
+  background: transparent;
+  color: var(--m-muted);
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gq-us-tab.active {
+  background: var(--m-surface);
+  color: var(--m-accent);
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.gq-us-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gq-us-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.gq-us-row-desc {
+  display: block;
+  font-size: 11px;
+  color: var(--m-muted);
+}
+
+.gq-us-select {
+  background: var(--m-surface);
+  color: var(--m-text);
+  border: 1px solid var(--m-border);
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.gq-us-checkbox {
+  width: 17px;
+  height: 17px;
+  accent-color: #22d3ee;
+  cursor: pointer;
+}
+
+.gq-us-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid var(--m-border);
+  font-size: 11px;
+  color: var(--m-muted);
+}
+
+.gq-us-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--m-accent);
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.gq-us-changelog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.gq-us-cl-item {
+  background: var(--m-surface);
+  border: 1px solid var(--m-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.gq-us-cl-item h4 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+}
+
+.gq-us-cl-item ul {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--m-muted);
+}

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quota HUD for Gemini — Minimal, Local-First Chrome Extension</title>
+  <meta name="description" content="Glanceable 5-hour and weekly usage quota arcs integrated directly onto the Gemini web prompt bar. Minimal RAM & CPU, 100% local & private." />
+  <link rel="icon" type="image/png" href="assets/icon128.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a class="brand" href="#top">
+        <img src="assets/icon128.png" alt="Quota HUD for Gemini logo" width="28" height="28" />
+        <span>Quota HUD for Gemini</span>
+      </a>
+      <div class="nav-links">
+        <a href="#demo">Live Demo</a>
+        <a href="#highlights">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#userscript-install">Install</a>
+        <a class="nav-guide keep-mobile" href="guide.html">User Guide</a>
+        <a class="nav-gh" href="https://github.com/apintocr/Quota-HUD-for-Gemini" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="status-pill status-pill-live">
+        <span class="dot dot-live"></span>
+        <span>v1.0.0 &middot; Available on Chrome Web Store</span>
+      </div>
+
+      <h1>See your remaining Gemini usage.<br /><span class="gradient-text">Directly on the typing box.</span></h1>
+
+      <p class="hero-sub">
+        A tiny curved bar on each side of the &ldquo;Ask Gemini&rdquo; box&mdash;left for your 5-hour limit, right for your weekly limit. No more leaving your chat to check if you&apos;re about to run out.
+      </p>
+
+      <div class="cta-stack">
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/quota-hud-for-gemini/occnigndainjgdeceeolfginneecllkj?utm_source=website&amp;utm_medium=hero&amp;utm_campaign=install_cta" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 3a7 7 0 0 1 6.06 3.5H12a4.5 4.5 0 0 0-4.24 3L5.2 7.06A7 7 0 0 1 12 5Zm-7 7a6.94 6.94 0 0 1 .7-3.03L8.55 13.9a4.5 4.5 0 0 0 4.35 2.58l-2.55 4.42A7 7 0 0 1 5 12Zm7 7a6.9 6.9 0 0 1-1.08-.09l2.6-4.5A4.5 4.5 0 0 0 16.5 12a4.4 4.4 0 0 0-.47-2h2.85A7 7 0 0 1 12 19Z"/></svg>
+            Install on Chrome Web Store
+          </a>
+        </div>
+        <div class="cta-subrow">
+          <a class="btn btn-userscript btn-sm" href="#userscript-install">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm4 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM8.5 7.5a3.5 3.5 0 0 0 7 0h-2a1.5 1.5 0 0 1-3 0h-2Z"/></svg>
+            Userscript (Tampermonkey)
+          </a>
+        </div>
+        <div class="cta-subrow">
+          <a class="btn btn-secondary btn-sm" href="#manual-install">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            Manual Install (.zip)
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img src="assets/promo-1-major-features-web.png" alt="Quota HUD for Gemini major features showcase" />
+      </div>
+    </section>
+
+    <section id="demo" class="container section">
+      <div class="section-head">
+        <h2>Try the Live Interactive Demo</h2>
+        <p>Runs the exact Quota HUD for Gemini overlay and real 3-tab settings popup side by side. Change any setting, type in the box, or drag the usage sliders.</p>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-toolbar">
+          <label class="demo-ctrl">
+            <span>Simulate 5-Hour Limit: <strong id="demo-five-val">38% used (62% left)</strong></span>
+            <input id="demo-five-range" type="range" min="0" max="100" value="38" />
+          </label>
+          <label class="demo-ctrl">
+            <span>Simulate Weekly Limit: <strong id="demo-week-val">86% used (14% left)</strong></span>
+            <input id="demo-week-range" type="range" min="0" max="100" value="86" />
+          </label>
+          <label class="demo-ctrl">
+            <span>Simulated Gemini Page</span>
+            <select id="demo-host-mode">
+              <option value="dark">Gemini Dark Mode</option>
+              <option value="light">Gemini Light Mode</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="demo-workspace">
+          <div class="demo-stage-pane">
+            <div class="demo-pane-label">Live Gemini Chat Overlay</div>
+            <iframe id="demo-stage-frame" class="demo-stage-iframe" src="demo-ext/stage.html" scrolling="no" title="Live Quota HUD for Gemini overlay simulation"></iframe>
+          </div>
+          <div class="demo-popup-pane">
+            <div class="demo-pane-label">Exact Extension Settings Popup</div>
+            <iframe id="demo-popup-frame" class="demo-popup-iframe" src="demo-ext/popup/popup.html" scrolling="no" title="Exact Quota HUD for Gemini settings popup"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights" class="container section">
+      <div class="section-head">
+        <h2>Feature Highlights</h2>
+        <p>Everything you need at a glance—built for clarity, themes, and local-first privacy.</p>
+      </div>
+
+      <div class="shots-grid">
+        <figure class="shot">
+          <img src="assets/promo-2-themes-customization-web.png" alt="4 auto-adapting color themes: Classic, Forest, Coral, and Mono" loading="lazy" />
+          <figcaption>4 color themes that auto-adapt to Light &amp; Dark mode</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/promo-3-privacy-performance-web.png" alt="Privacy and speed first: 100% local, minimal RAM/CPU, and multi-account support" loading="lazy" />
+          <figcaption>100% local &amp; private with minimal RAM/CPU and multi-account support</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="userscript-install" class="container section">
+      <div class="callout callout-us">
+        <div class="callout-badge us-badge">Userscript Edition &middot; Distinct from Chrome Web Store</div>
+        <h2>1-Click Install via Tampermonkey / Violentmonkey</h2>
+        <p>
+          Prefer a userscript—or using <strong>Firefox, Edge, Safari, or Brave</strong>? Install the Userscript edition in one click. It shares the same core code and <strong>auto-updates</strong> directly from GitHub Pages. <em>(Note: instead of a Chrome toolbar popup, open settings from your Tampermonkey menu: <code>⚙ Quota HUD Settings</code>.)</em>
+        </p>
+        <div class="callout-actions">
+          <a class="btn btn-userscript" href="quota-hud-for-gemini.user.js">Install Userscript (.user.js)</a>
+          <a class="btn btn-secondary" href="guide.html#how-to-install">Read Userscript Setup Guide</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container section">
+      <div class="section-head">
+        <h2>Simple, clear, and out of your way</h2>
+        <p>Built because existing trackers felt clunky or cluttered Gemini's clean screen—and not all kept your data private.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-accent cyan"></div>
+          <h3>5-Hour &amp; Weekly Bars</h3>
+          <p>Left bar shows your 5-hour limit; right bar shows your weekly limit along the edges of the typing box.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent blue"></div>
+          <h3>Multi-Account Ready</h3>
+          <p>Automatically keeps /u/0, /u/1, and other Google accounts separate—or lock one in Advanced settings.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent amber"></div>
+          <h3>Hover for Reset Times</h3>
+          <p>Point your mouse over either bar to see both usage percentages and when your limits reset—without leaving your chat.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent violet"></div>
+          <h3>Match Your Style</h3>
+          <p>Automatically follows Gemini's Light/Dark look, with 4 color themes (Classic, Forest, Coral, Mono) and High Contrast mode.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent emerald"></div>
+          <h3>Light on Your Computer</h3>
+          <p>Runs only when Gemini is open—no background timers, no extra libraries, and minimal RAM &amp; CPU usage.</p>
+        </article>
+        <article class="card">
+          <div class="card-accent rose"></div>
+          <h3>100% Private &amp; Free</h3>
+          <p>Zero tracking, zero external servers, and free open-source code under GNU GPL-3.0.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="screenshots" class="container section">
+      <div class="section-head">
+        <h2>See it in action</h2>
+        <p>Close-up hover tooltips and all three settings tabs.</p>
+      </div>
+
+      <div class="shots-grid">
+        <figure class="shot">
+          <img src="assets/screenshot-1-tooltip.png" alt="Close-up single-line bars and hover tooltip showing reset times" loading="lazy" />
+          <figcaption>Hover either bar to see both limits and reset countdowns</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/screenshot-3-popup.png" alt="All 3 settings tabs: General, Theme, and Advanced" loading="lazy" />
+          <figcaption>All 3 settings tabs (General, Theme, Advanced) with live preview &amp; built-in changelog</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="manual-install" class="container section">
+      <div class="section-head">
+        <h2>Install Without Chrome Web Store</h2>
+        <p>Takes under 30 seconds using Chrome's built-in <strong>Load unpacked</strong> option.</p>
+      </div>
+
+      <div class="steps-card">
+        <ol class="steps">
+          <li>
+            <strong>Download the ZIP:</strong> Grab the latest <code>quota-hud-for-gemini-v1.0.0.zip</code> (or <code>beta</code> ZIP) from <a href="https://github.com/apintocr/Quota-HUD-for-Gemini/releases" target="_blank" rel="noopener">GitHub Releases</a>.
+          </li>
+          <li>
+            <strong>Extract the archive:</strong> Unzip it to a permanent folder on your computer.
+          </li>
+          <li>
+            <strong>Open Extensions:</strong> Navigate to <code>chrome://extensions</code> in Google Chrome.
+          </li>
+          <li>
+            <strong>Enable Developer mode:</strong> Turn on the <strong>Developer mode</strong> toggle in the top-right corner.
+          </li>
+          <li>
+            <strong>Load unpacked:</strong> Click <strong>Load unpacked</strong>, select the extracted folder (containing <code>manifest.json</code>), and open <a href="https://gemini.google.com/app" target="_blank" rel="noopener">gemini.google.com</a>.
+          </li>
+        </ol>
+
+        <div class="steps-cta">
+          <a class="btn btn-primary" href="https://github.com/apintocr/Quota-HUD-for-Gemini/releases" target="_blank" rel="noopener">Download Latest Release / Beta ZIP</a>
+          <a class="btn btn-secondary" href="guide.html">Read the Step-by-Step User Guide</a>
+          <a class="btn btn-ghost" href="https://github.com/apintocr/Quota-HUD-for-Gemini/issues" target="_blank" rel="noopener">Report Issue / Suggest Feature</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>
+      Proudly designed by <strong>António Pinto</strong>, prototyped on <strong>Google Stitch</strong>, and coded with <strong>Antigravity</strong>.
+    </p>
+    <p class="footer-links">
+      <a href="guide.html">User Guide</a>
+      &middot;
+      <a href="privacy.html">Privacy Policy</a>
+      &middot;
+      <a href="license.html">GPL-3.0 License</a>
+      &middot;
+      <a href="https://github.com/apintocr/Quota-HUD-for-Gemini" target="_blank" rel="noopener">GitHub Repo</a>
+      &middot;
+      <a href="https://github.com/apintocr/Quota-HUD-for-Gemini/issues" target="_blank" rel="noopener">Issues</a>
+    </p>
+    <p class="disclaimer">
+      Independent, unofficial Chrome extension. Not affiliated with, endorsed by, or sponsored by Google LLC. "Gemini" is a trademark of Google LLC.
+    </p>
+  </footer>
+  <script src="demo.js"></script>
+</body>
+</html>

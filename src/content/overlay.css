@@ -1,0 +1,275 @@
+/*
+ * Gemini Quotas — Prompt Bar Overlay Styles
+ * Scoped under .gq-overlay-root so Gemini's own UI stays untouched.
+ *
+ * Hand-editing guide:
+ * - --gq-arc-offset-x: horizontal protrusion of the 6px arc outside the pill border (-4px default)
+ * - --gq-label-gap: space between the arc and the outside percentage label (10px default)
+ * - --gq-stroke-width: thickness of the curved usage bars (6px default)
+ */
+
+.input-area-container.gq-anchor:not(.is-zero-state) {
+  position: relative;
+}
+
+input-area-v2.gq-pill-target {
+  position: relative;
+  z-index: 2;
+}
+
+.gq-overlay-root {
+  --gq-arc-offset-x: -4px;
+  --gq-label-gap: 10px;
+  --gq-stroke-width: 6;
+  --gq-label-size: 10px;
+
+  position: absolute;
+  pointer-events: none;
+  box-sizing: border-box;
+  font-family: var(--gq-font-sans);
+  overflow: visible;
+}
+
+.gq-overlay-root[data-gq-hidden="true"] {
+  display: none;
+}
+
+/* Arc button hit target (outer crescent, widened 8px outward for easy hover) */
+.gq-arc-btn {
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 1;
+  overflow: visible;
+  outline: none;
+}
+
+.gq-arc-btn--left {
+  left: calc(var(--gq-arc-offset-x) - 8px);
+}
+
+.gq-arc-btn--right {
+  right: calc(var(--gq-arc-offset-x) - 8px);
+}
+
+.gq-arc-btn:focus-visible {
+  filter: drop-shadow(0 0 3px var(--gq-primary));
+}
+
+.gq-arc-svg {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  width: 36px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gq-arc-btn--left .gq-arc-svg {
+  left: 8px;
+}
+
+.gq-arc-btn--right .gq-arc-svg {
+  right: 8px;
+}
+
+.gq-arc-track {
+  fill: none;
+  stroke: var(--gq-outline-variant);
+  stroke-width: var(--gq-stroke-width);
+  stroke-linecap: round;
+  opacity: 0.35;
+}
+
+.gq-arc-fill {
+  fill: none;
+  stroke-width: var(--gq-stroke-width);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--gq-transition-arc), stroke var(--gq-transition-fast);
+}
+
+.gq-arc-fill--left {
+  stroke: var(--gq-bar-left);
+}
+
+.gq-arc-fill--right {
+  stroke: var(--gq-bar-right);
+}
+
+/* Outside percentage labels (+ optional reset sub-line), anchored at single-line height */
+.gq-outside-label {
+  position: absolute;
+  bottom: 32px;
+  transform: translateY(50%);
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--gq-font-mono);
+  font-size: var(--gq-label-size);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  color: var(--gq-on-surface-variant);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.gq-outside-label--left {
+  right: calc(100% + var(--gq-label-gap));
+  align-items: flex-end;
+  text-align: right;
+}
+
+.gq-outside-label--right {
+  left: calc(100% + var(--gq-label-gap));
+  align-items: flex-start;
+  text-align: left;
+}
+
+.gq-outside-pct {
+  font-weight: 500;
+}
+
+.gq-outside-reset {
+  font-size: 9px;
+  opacity: 0.78;
+}
+
+@media (max-width: 760px) {
+  .gq-outside-label {
+    display: none;
+  }
+}
+
+/* Optional active account badge tucked at top-right above prompt bar */
+.gq-account-badge {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 12px;
+  z-index: 20;
+  pointer-events: none;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--gq-surface-high);
+  border: 1px solid var(--gq-outline-variant);
+  color: var(--gq-on-surface-variant);
+  font-family: var(--gq-font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+/* Unified hover/focus tooltip card */
+.gq-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  width: 248px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--gq-surface-high);
+  border: 1px solid var(--gq-outline-variant);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  color: var(--gq-on-surface);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--gq-transition-fast), transform var(--gq-transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gq-tooltip[data-side="left"] {
+  left: 0;
+  right: auto;
+}
+
+.gq-tooltip[data-side="right"] {
+  right: 0;
+  left: auto;
+}
+
+.gq-tooltip[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gq-tooltip-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gq-tooltip-row + .gq-tooltip-row {
+  border-top: 1px solid var(--gq-outline-variant);
+  padding-top: 8px;
+}
+
+.gq-tooltip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gq-tooltip-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gq-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.gq-dot--left {
+  background: var(--gq-bar-left);
+}
+
+.gq-dot--right {
+  background: var(--gq-bar-right);
+}
+
+.gq-tooltip-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gq-on-surface);
+}
+
+.gq-tooltip-pct {
+  font-family: var(--gq-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.gq-tooltip-pct--left {
+  color: var(--gq-bar-left);
+}
+
+.gq-tooltip-pct--right {
+  color: var(--gq-bar-right);
+}
+
+.gq-tooltip-sub {
+  margin: 0;
+  font-size: 12px;
+  color: var(--gq-on-surface-variant);
+}
+
+.gq-hidden {
+  display: none !important;
+}
